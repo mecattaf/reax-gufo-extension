@@ -133,7 +133,30 @@ int Release(const std::string& root) {
   return ok ? 0 : 1;
 }
 
+void CheckMappingBounds() {
+  const std::uint8_t bytes[8]{};
+  ::gufo::core::GgufMappedRegion shard;
+  shard.data = bytes;
+  shard.size = sizeof(bytes);
+  const std::span regions(&shard, 1);
+  TensorRef tensor;
+  tensor.data = bytes + 2;
+  tensor.file_offset = 2;
+  if (!tensor.FitsMapping(regions, 6) || tensor.FitsMapping(regions, 7) ||
+      tensor.FitsMapping(regions, SIZE_MAX)) {
+    throw std::runtime_error("tensor mapping boundary");
+  }
+  tensor.file_offset = 1;
+  if (tensor.FitsMapping(regions, 6)) throw std::runtime_error("pointer mismatch");
+  tensor.file_offset = UINT64_MAX;
+  if (tensor.FitsMapping(regions, 1)) throw std::runtime_error("offset overflow");
+  tensor.file_offset = 2;
+  tensor.shard = reax::gemma::kDerivedShard;
+  if (tensor.FitsMapping(regions, 6)) throw std::runtime_error("derived tensor");
+}
+
 int Q8SelfTest() {
+  CheckMappingBounds();
   Value out = Value::object();
   bool ok = true;
   // 1. The rounding must equal roundf: blocks with amax = 127 give d = 1 and

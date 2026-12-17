@@ -18,7 +18,9 @@
         ],
         "exclude": [
           "*.py",
-          "engine/*"
+          "engine/*",
+          "part-*/assets/*",
+          "part-*/requirements.txt"
         ],
         "files": [
           {
@@ -70,161 +72,6 @@
             "path": "part-d3u/README.md",
             "size": 19641,
             "sha256": "c4c83c5d6ad9176da1a6c3d601c73abe9cde5f42765e9023c7d4c216deca9646"
-          },
-          {
-            "path": "part-d3u/assets/CREDITS.md",
-            "size": 5299,
-            "sha256": "43efdd9d3932e86a57839489cb0acd41cc03f41f5b0480bf58ef23ee8b78331c"
-          },
-          {
-            "path": "part-d3u/assets/ask-once.png",
-            "size": 211802,
-            "sha256": "de25de9c5a99aa1bf675d920839a98ffcc8f8183ed35b4d940bcb25c82793933"
-          },
-          {
-            "path": "part-d3u/assets/banner.png",
-            "size": 1011289,
-            "sha256": "f63c388fd3f59d10d2a7145a401c4335d39b52a2565c3d50a5579ef781c5db8d"
-          },
-          {
-            "path": "part-d3u/assets/banner@2x.png",
-            "size": 3993427,
-            "sha256": "6a0542c8e338304e74cf54e954d0757c4dcae925b744e3c20655340367f414d2"
-          },
-          {
-            "path": "part-d3u/assets/curiosity.jpg",
-            "size": 432573,
-            "sha256": "27a6e20127beabcc2663042d489aad0a913dc2a7abd9ee59f641532e61176cbd"
-          },
-          {
-            "path": "part-d3u/assets/eval-overall.png",
-            "size": 175426,
-            "sha256": "235ae9a4811f7b2186d8d790d86049876c5cec6f9e01652563a93908e15cdb7e"
-          },
-          {
-            "path": "part-d3u/assets/eval-sr-box.png",
-            "size": 244186,
-            "sha256": "88693fd4bfb9b72f847e9f182eff206b6f722c96f5db04c5ef6a398ae5371be1"
-          },
-          {
-            "path": "part-d3u/assets/eval-sr-text.png",
-            "size": 172806,
-            "sha256": "d626c41575ca329fb6723c700eb7c9094d5c2875fe158541db9c399d07c47a62"
-          },
-          {
-            "path": "part-d3u/assets/examples/curiosity.png",
-            "size": 990688,
-            "sha256": "969f3fbb6e026f41efdb724de6aaf69236558170431f1fc0a36c3eab27d8afaa"
-          },
-          {
-            "path": "part-d3u/assets/examples/five-a-side.png",
-            "size": 257133,
-            "sha256": "ffb80e27003b143f44ab5835294fb36c0ea069a386bd8b2fec8b6a5ad675bb92"
-          },
-          {
-            "path": "part-d3u/assets/examples/fur-traders.png",
-            "size": 2352746,
-            "sha256": "410770552eb04e888f22c991238b2a0596ae12ed67475c82aac3e084e3f1f77d"
-          },
-          {
-            "path": "part-d3u/assets/examples/grande-jatte.png",
-            "size": 1241581,
-            "sha256": "56e837d436a2d6f476f7989f9536d7f22811b217bec59d439d62db849fe5bf75"
-          },
-          {
-            "path": "part-d3u/assets/examples/lunar-rover.png",
-            "size": 1826809,
-            "sha256": "4fccf43c62428cf1dcb20024bc91f70c7f9932c3f28a1a67a381b169095f3f24"
-          },
-          {
-            "path": "part-d3u/assets/examples/pantheon.png",
-            "size": 1743061,
-            "sha256": "bcdd5da82f498fac6f1e90d9689a293a9831d40f3c136dc17ea72953683154e4"
-          },
-          {
-            "path": "part-d3u/assets/examples/saturn.png",
-            "size": 787448,
-            "sha256": "cadb1caf43bcadac463ea003caa254ad278b0930735f5498fd7985f2375e2e1f"
-          },
-          {
-            "path": "part-d3u/assets/examples/starship.png",
-            "size": 170778,
-            "sha256": "7f25cbcacc421147018a7bf4185e68c09e01cc38d607e178fce0d851af1ae9d7"
-          },
-          {
-            "path": "part-d3u/assets/examples/sudden-shower.png",
-            "size": 1788777,
-            "sha256": "5f745a3460eb5dfe72e83f8fd9353ac8784bcf23bfdd0d9e54e50911c8d98873"
-          },
-          {
-            "path": "part-d3u/assets/five-a-side.jpg",
-            "size": 59328,
-            "sha256": "f007ab640b77d510f1b94d1000866845d650395d9b781e3991b383f526b1b132"
-          },
-          {
-            "path": "part-d3u/assets/fur-traders.jpg",
-            "size": 393559,
-            "sha256": "af15bdb6e22bb1053e211403592312079009e2c701a52cf4c3711f8f659143d3"
-          },
-          {
-            "path": "part-d3u/assets/grande-jatte.jpg",
-            "size": 767223,
-            "sha256": "8160f53907b05832c9c1a6a1770cdefc04130016bc2155cea44649097d48322b"
-          },
-          {
-            "path": "part-d3u/assets/lunar-rover.jpg",
-            "size": 428863,
-            "sha256": "d1cb2dae1edb3d78d3a98d525dff2f11837f9b8901d8ebe83053de949f9e51a7"
-          },
-          {
-            "path": "part-d3u/assets/pantheon-a.jpg",
-            "size": 446685,
-            "sha256": "44974a69826270462e4933d54f64e257f334009bcfd707308ead6428a8cf6122"
-          },
-          {
-            "path": "part-d3u/assets/pantheon-b.jpg",
-            "size": 351139,
-            "sha256": "c70d5aa183c9a8fca17f14b4e3a632c4e37c7214497eba947c88a3c4d968226c"
-          },
-          {
-            "path": "part-d3u/assets/pantheon-c.jpg",
-            "size": 445035,
-            "sha256": "6de37a4c29abb0d00dd3a23dc8db7b98575e292aa61bff6c3fce92b074e2f827"
-          },
-          {
-            "path": "part-d3u/assets/pantheon-d.jpg",
-            "size": 292957,
-            "sha256": "6c8565abff626f46389f4eff5ca0e530179fea581013b5537288933b0a85a5a3"
-          },
-          {
-            "path": "part-d3u/assets/pantheon.jpg",
-            "size": 191445,
-            "sha256": "85d92b624d92e55a1b87eaf61f7dc5ba18bd8bd7cb748cddee334e42f6a0f844"
-          },
-          {
-            "path": "part-d3u/assets/saturn-a.jpg",
-            "size": 127261,
-            "sha256": "5df0843822c5e297b34ca80edb3df66ac49c3831aff46f17dc73ecd68f84e43c"
-          },
-          {
-            "path": "part-d3u/assets/saturn-b.jpg",
-            "size": 111661,
-            "sha256": "e00658f238e389f27559f6181aaab7b78a49bd9fba2f8811fbbf8c315f4c4138"
-          },
-          {
-            "path": "part-d3u/assets/saturn-c.jpg",
-            "size": 62767,
-            "sha256": "85934452d13c34e4d1706b490aaf67b3ff661a20fb591255e078ec284b5c6225"
-          },
-          {
-            "path": "part-d3u/assets/saturn.jpg",
-            "size": 49037,
-            "sha256": "352178d04dde0af56167c5bf616f0b7549cb22d76396cb8baa9342e162c42680"
-          },
-          {
-            "path": "part-d3u/assets/sudden-shower.jpg",
-            "size": 557002,
-            "sha256": "043b684ea0e39d1ad37a128cf0a5d56c05df7fa3a0387b5da32fe9aa1866169f"
           },
           {
             "path": "part-d3u/chat_template.jinja",
@@ -317,11 +164,6 @@
             "sha256": "a60b7a43b4d5698c426338695daf1ce02d6e8c536ce56a980664330246ee88d7"
           },
           {
-            "path": "part-d3u/requirements.txt",
-            "size": 723,
-            "sha256": "de9defd71ae4e559a7f5bdcc935b23716f9788e8755f2ba6db1ab6862bcda12e"
-          },
-          {
             "path": "part-d3u/tokenizer.json",
             "size": 12809320,
             "sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
@@ -360,16 +202,6 @@
             "path": "part-karpo/README.md",
             "size": 10406,
             "sha256": "34c34d3a352cf21d76f7be521bb000f3ec71d8880f3adaa8ddf8e37a474db344"
-          },
-          {
-            "path": "part-karpo/assets/decision-index-full-2026-11-12.png",
-            "size": 686469,
-            "sha256": "46588e3f51438fb61ee650373d2de0b9c73602808fa7d021e84bb55f5f2dd5b1"
-          },
-          {
-            "path": "part-karpo/assets/karpo-decision-family.png",
-            "size": 568716,
-            "sha256": "17944ea3875597ec8d95e86dbc2d0348d6f542149349125e57afc84c79c2598e"
           },
           {
             "path": "part-karpo/chat_template.jinja",

@@ -98,10 +98,7 @@ struct Uploader {
   std::vector<HalfConversion> halves;
   /// Widest reduction of a binary16 dense projection.
   std::size_t max_half_cols{0};
-  /// The mapped files the stager reads. A tensor inside them is staged from
-  /// disk as before; any other host memory (a tensor a loader materialised,
-  /// or REAX's compressed-tensors NVFP4 arrays outside these mappings) is
-  /// copied directly.
+  /// Mappings for the current model, indexed relative to shard_base.
   std::span<const ::gufo::core::GgufMappedRegion> regions{};
   /// NVFP4 scale arrays, checked for E4M3FN NaN encodings once uploaded.
   struct ScaleCheck {
@@ -123,28 +120,12 @@ struct Uploader {
     ok = false;
   }
 
-  [[nodiscard]] bool Mapped(const void* source, std::size_t size) const {
-    const auto at = reinterpret_cast<std::uintptr_t>(source);
-    for (const auto& region : regions) {
-      const auto base = reinterpret_cast<std::uintptr_t>(region.data);
-      if (region.data != nullptr && at >= base && size <= region.size &&
-          at - base <= region.size - size) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   /// REAX L1's WeightSource marks a tensor whose bytes only Materialize()
   /// produces with this shard (src/gemma/source.hpp kDerivedShard); its
   /// `data` is an opaque identity, not readable bytes.
   static constexpr std::uint32_t kDerivedShard = 0xFFFFFFFFU;
 
-  /// Copies tensor `t`'s `size` bytes at t.data to `device`: through the
-  /// stager by shard and offset when t.data lies in the mapped files (the
-  /// GGUF route, unchanged), else straight from host memory at t.data (a
-  /// caller's buffer). A derived tensor is produced by `materialize` into
-  /// the staging buffer and copied from there; without one it is refused.
+  /// Only a materializer can supply bytes outside the mapped shards.
   bool CopyTensor(const TensorRef& t, std::size_t size, void* device) {
     if (t.shard == kDerivedShard) {
       if (materialize == nullptr || !*materialize) {
@@ -167,31 +148,15 @@ struct Uploader {
       }
       return true;
     }
-    const bool copied =
-        Mapped(t.data, size)
-            ? stager.Copy(shard_base + t.shard, t.file_offset, size, device,
-                          error)
-            : hipMemcpy(device, t.data, size, hipMemcpyHostToDevice) ==
-                  hipSuccess;
-    if (!copied) {
+    if (!t.FitsMapping(regions, size)) {
+      Fail("invalid upload range for " + std::string(t.name));
+      return false;
+    }
+    if (!stager.Copy(shard_base + t.shard, t.file_offset, size, device, error)) {
       Fail("upload failed for " + std::string(t.name));
+      return false;
     }
-    return copied;
-  }
-
-  /// Copies `size` host bytes at `source` (inside or outside the mapped
-  /// files) to `device`.
-  bool CopyBytes(const void* source, std::size_t size, void* device,
-                 std::string_view what) {
-    const bool copied =
-        Mapped(source, size)
-            ? stager.CopyMapped(source, size, device, error)
-            : hipMemcpy(device, source, size, hipMemcpyHostToDevice) ==
-                  hipSuccess;
-    if (!copied) {
-      Fail("upload failed for " + std::string(what));
-    }
-    return copied;
+    return true;
   }
 
   /// Uploads compressed-tensors NVFP4 `parts` (same width; one part, or the
@@ -255,8 +220,13 @@ struct Uploader {
     for (const TensorRef* t : parts) {
       std::uint8_t* codes = ptr + row * (cols / 2);
       std::uint8_t* scales = ptr + scale_at + row * (cols / 16);
-      if (!CopyBytes(t->data, t->rows * (cols / 2), codes, t->name) ||
-          !CopyBytes(t->nv_scales, t->rows * (cols / 16), scales, t->name)) {
+      if (!CopyTensor(*t, t->rows * (cols / 2), codes)) {
+        return d;
+      }
+      // Scales may live in a different shard. CopyMapped finds it and
+      // checks that the complete range fits before staging any bytes.
+      if (!stager.CopyMapped(t->nv_scales, t->rows * (cols / 16), scales, error)) {
+        Fail("scale upload failed for " + std::string(t->name));
         return d;
       }
       row_scales.insert(row_scales.end(), t->rows,
@@ -543,7 +513,7 @@ std::unique_ptr<DeviceModel> DeviceModel::UploadShards(
   const ::gufo::hip::WeightAllocator placement(placement_bytes);
   Uploader up{*stager,   placement,    m->allocations_,
               m->bytes_, m->max_cols_, error_msg};
-  up.regions = shards;
+  up.regions = std::span(shards).first(shard_count);
   up.materialize = materialize;
   m->token_embd_ = up.Copy(weights.token_embd);
   m->output_ = weights.TiedOutput() ? m->token_embd_ : up.Copy(weights.output);
@@ -573,6 +543,7 @@ std::unique_ptr<DeviceModel> DeviceModel::UploadShards(
   }
   if (draft != nullptr) {
     up.shard_base = shard_count;
+    up.regions = std::span(shards).subspan(shard_count);
     auto& d = m->draft_;
     d.config = draft->config;
     d.pre_projection = up.Copy(draft->pre_projection);

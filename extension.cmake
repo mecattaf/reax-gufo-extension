@@ -99,9 +99,6 @@ if(TARGET gufo_reax_hip)
     "${GUFO_EXTENSION_BUILD_ROOT}/src/gemma"
     "${GUFO_EXTENSION_BUILD_ROOT}/src/gemma/donor")
 endif()
-# The REAX development tree adds cmake/dev.cmake (diagnostic profiles, layer
-# traces, a Nix compile pool); the released extension has none of it.
-include("${GUFO_EXTENSION_BUILD_ROOT}/cmake/dev.cmake" OPTIONAL)
 include("${GUFO_EXTENSION_BUILD_ROOT}/cmake/reax_tests.cmake")
 install(FILES "${GUFO_EXTENSION_BUILD_ROOT}/LICENSE"
   "${GUFO_EXTENSION_BUILD_ROOT}/NOTICE"
@@ -109,10 +106,7 @@ install(FILES "${GUFO_EXTENSION_BUILD_ROOT}/LICENSE"
 install(DIRECTORY "${GUFO_EXTENSION_BUILD_ROOT}/LICENSES/"
   DESTINATION share/licenses/gufo/extensions/reax/third-party)
 
-# ROCm imported targets. The Gufo SDK's HIP build finds hip, hipblas and the others
-# (find_package); the manifest's `packages` field names only pkg-config modules, so
-# the targets REAX links are checked here at configure. A missing one would otherwise
-# fail only at generate time with a generic CMake error.
+# Check the imported targets for non-Nix SDK installations as well.
 if(TARGET gufo_reax_gemma_hip)
   foreach(_reax_rocm IN ITEMS hip::host roc::hipblas)
     if(NOT TARGET ${_reax_rocm})

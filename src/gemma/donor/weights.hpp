@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <gufo/ext/gguf_reader.hpp>
 #include <optional>
+#include <span>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -33,6 +34,18 @@ struct TensorRef {
   float nv_input_global_scale{0.0F};   // FP32 scalar input_global_scale (A4 only)
 
   [[nodiscard]] bool empty() const noexcept { return data == nullptr; }
+  /// Check the whole addressed range before forming a pointer or reading it.
+  /// Derived tensors have no mapping and require a separate materializer.
+  [[nodiscard]] bool FitsMapping(
+      std::span<const ::gufo::core::GgufMappedRegion> regions,
+      std::size_t bytes) const noexcept {
+    if (shard >= regions.size()) return false;
+    const auto& region = regions[shard];
+    return region.data != nullptr && file_offset < region.size &&
+           bytes <= region.size - file_offset &&
+           data == static_cast<const std::uint8_t*>(region.data) + file_offset;
+  }
+
   /// Encoded bytes of one row (`cols` elements) in this format.
   [[nodiscard]] std::size_t RowBytes() const noexcept;
   [[nodiscard]] std::size_t SizeBytes() const noexcept {

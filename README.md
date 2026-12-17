@@ -8,9 +8,9 @@ request together through Gufo's decision API.
 
 This is an independent port. It is not affiliated with decisionmodels or the model makers.
 
-> **Status.** Version 0.1.0. Measurements, receipts and what was not verified are in
-> [docs/QUALITY.md](docs/QUALITY.md). Only Linux x86-64 with gfx1151 and Gufo 0.41.0
-> (extension API 0.3.76) is covered.
+> **Status.** Version 0.1.1 targets Linux x86-64 on gfx1151 and Gufo API
+> 0.3.111. [Quality measurements](docs/QUALITY.md) are from version 0.1.0
+> on Gufo 0.41.0. Use 0.1.0 for that older SDK.
 
 ## Install
 
@@ -74,15 +74,14 @@ The HIP sources are built with two option sets, chosen per file in `extension.cm
 ## Build requirements
 
 ROCm HIP and hipBLAS, reached as the imported targets `hip::host` and `roc::hipblas`
-(plus `Threads::Threads`). The manifest's `packages` field names only pkg-config modules,
-so `extension.cmake` checks these targets at configure time and stops with a clear message
-if the Gufo SDK did not find them.
+(plus `Threads::Threads`). The manifest declares the Nix packages for both.
+CMake checks that the SDK supplies the targets.
 
 ## Gufo compatibility
 
-Built and tested against Gufo 0.41.0 (API 0.3.76). The module uses public `<gufo/ext/...>`
-headers and, with disclosure, experimental and family headers. The generated list is
-[docs/HEADERS.md](docs/HEADERS.md). No upper `api_version` bound can be set yet.
+Version 0.1.1 targets Gufo `1669d55c` (API `>= 0.3.111, < 0.3.112`).
+The upper bound covers the use of experimental and family headers.
+[The include inventory](docs/HEADERS.md) records the original port.
 
 ## Tests
 

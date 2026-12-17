@@ -12,5 +12,7 @@ gemma4.txt                MIT licence of the gemma4 Gufo extension (the donor of
                           licence and says nothing about Gemma weights.
 gufo-gemma4.txt           Notice of the Gufo kernel sources copied into that donor.
 
+inkling2.txt              MIT licence of the Inkling 2 Mini NVFP4 decoder used by Karpo.
+
 The extension's own licence is ../LICENSE (MIT). The model weights are not part of this
 repository; their licences are pinned and listed in ../THIRD_PARTY_NOTICES.md.

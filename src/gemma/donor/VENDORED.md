@@ -17,8 +17,8 @@ qualified (`core`, `hip`, `ext`, `cache`, `json`, `quant`, `sampling` and
 public location in `gufo::core`;
 the copied projection and quantized block layouts are unchanged.
 
-The only numerical/execution changes in this donor copy are in
-`hip/executor.cpp` and `hip/executor.hpp`: `ForwardDecision` runs a full virtual
+REAX changes the executor, weight views and device upload path and adds
+the NVFP4 kernels described below. In `hip/executor.cpp` and `hip/executor.hpp`: `ForwardDecision` runs a full virtual
 branch with explicit global attention bounds; `ReadDecisionHidden` copies the
 final normalized states at the requested rows. Native projection, rotary,
 normalization and attention operators remain the donor's implementations.
@@ -125,12 +125,12 @@ or binary16 weight copy.
     q|k|v, q|k or gate|up group, verbatim in one allocation (packed rows,
     scale rows, one FP32 row scale per row), refuses widths that are not a
     multiple of 32, non-positive or non-finite global scales and NaN scale
-    bytes (0x7F, 0xFF, counted on the device after upload), and copies any
-    tensor whose bytes lie outside the mapped files straight from host
-    memory at `data` (tensors inside them are staged by shard and offset as
-    before). A TensorRef with shard 0xFFFFFFFF (REAX L1's `kDerivedShard`:
-    `data` is an opaque identity, bytes only from `Materialize()`) is
-    refused rather than read.
+    bytes (0x7F, 0xFF, counted on the device after upload). Addressed
+    tensors must fit their declared mapping. The upload stager checks
+    the range of each scale array separately. For shard 0xFFFFFFFF
+    (`kDerivedShard`), `data` is an opaque identity. The uploader calls
+    `Materialize()` into a reusable host buffer and copies from that
+    buffer. Missing materializers and unmapped sources are rejected.
   - `hip/executor.cpp` `Project()`: an NVFP4 tensor takes `Nvfp4F16Gemm` at
     every width, narrowing FP32 inputs to binary16 where no producer staged
     them (decode widths, a W8A8 prefill).

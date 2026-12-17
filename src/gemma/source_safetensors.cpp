@@ -412,10 +412,7 @@ class PartSource final : public WeightSource {
                                   " bytes");
     }
     if (!IsDerived(tensor)) {
-      const auto shard = tensor.shard;
-      if (shard >= regions_.size() ||
-          tensor.data != static_cast<const std::uint8_t*>(regions_[shard].data) +
-                             tensor.file_offset) {
+      if (!tensor.FitsMapping(regions_, out.size())) {
         throw std::invalid_argument("reax Gemma part: " + std::string(tensor.name) +
                                     " does not belong to this source");
       }

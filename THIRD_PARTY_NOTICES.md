@@ -11,10 +11,10 @@ material and keeps its own licence; the texts are in `LICENSES/` (see
 | Material | Where | Upstream and pin | Licence |
 | --- | --- | --- | --- |
 | Gemma 4 engine donor | `src/gemma/donor/`, with local changes to `hip/executor.*`, `hip/device_model.*` and the NVFP4 path | `gemma4-gufo-extension` at `a71716a9d739a000157202b603dd337272265db5` (0.2.2); its record is `src/gemma/donor/VENDORED.md` | MIT: `LICENSES/gemma4.txt`; the copied Gufo kernel notice is `LICENSES/gufo-gemma4.txt` |
-| Inkling `dq_nv16` NVFP4 decode | the packed NVFP4 GEMM in `src/gemma/donor/hip/nvfp4_gemm.*`, written after Gufo's built-in Inkling 2 Mini provider (`dq_nv16`, F16-WMMA prefill) | Gufo 0.41.0, `src/models/inkling2` | MIT, Copyright (c) 2026 Gufo contributors; the notice is `LICENSES/gufo-gemma4.txt` and each file header names what it follows |
+| Inkling `dq_nv16` NVFP4 decode | the packed NVFP4 GEMM in `src/gemma/donor/hip/nvfp4_gemm.*`, written after Gufo's built-in Inkling 2 Mini provider (`dq_nv16`, F16-WMMA prefill) | Gufo 0.41.0, `src/models/inkling2` | MIT, Copyright (c) 2026 headbouyJB, `LICENSES/inkling2.txt` and Gufo contributors, `LICENSES/gufo-gemma4.txt` |
 | Qwen tokenizer and D3 HIP kernels | `src/d3/engine.hip`, `src/d3/half.hip`, `src/d3/half.hpp`; tokenizer through Gufo's `qwen_family` | `pplx-decider-gufo-extension` at `ec304ff66d123e4a65353a1046555012a98ecbcf` | MIT: `LICENSES/pplx-decider.txt` and `LICENSES/pplx-decider-NOTICE.txt` |
 | REAX Engine decision contract | `src/gemma/protocol.*`, `src/gemma/decision_contract.*`, `src/d3/protocol.*`, `src/core.*` | `reaxlabs/reax-engine` at `2cccfee650459a3f49fdf33cef1080ac12ac55f6`; the Karpo contract follows MachinePulseAI's published Apache-2.0 contract | MIT: `LICENSES/reax-engine.txt`; the files ported from Apache-2.0 sources keep their `Apache-2.0` SPDX line and `LICENSES/Apache-2.0.txt` |
-| Gufo public headers | included at build time from the Gufo SDK | Gufo 0.41.0 (API 0.3.76) | MIT, not copied into this repository. The experimental and family headers used are listed in `docs/HEADERS.md` |
+| Gufo public headers | included at build time from the Gufo SDK | Gufo `1669d55c` (API 0.3.111) | MIT, not copied into this repository. The experimental and family headers used are listed in `docs/HEADERS.md` |
 
 ## Model weights (not redistributed)
 

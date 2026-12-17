@@ -53,7 +53,8 @@ class GgufSource final : public WeightSource {
   }
   void Materialize(const native_donor::TensorRef& tensor,
                    std::span<std::uint8_t> out) const override {
-    if (tensor.empty() || IsDerived(tensor) || out.size() != tensor.SizeBytes()) {
+    if (tensor.empty() || IsDerived(tensor) || out.size() != tensor.SizeBytes() ||
+        !tensor.FitsMapping(Regions(), out.size())) {
       throw std::invalid_argument("Gemma GGUF source: bad tensor or buffer for " +
                                   std::string(tensor.name));
     }
