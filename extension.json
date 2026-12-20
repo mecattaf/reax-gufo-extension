@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "reax",
-  "version": "0.1.1",
-  "api_version": ">= 0.3.111, < 0.3.112",
+  "version": "0.1.2",
+  "api_version": ">= 0.3.111",
   "packages": [{"nix": "rocmPackages.clr"}, {"nix": "rocmPackages.hipblas"}],
   "entry": "reax_register",
   "registration_target": "gufo_reax",
