@@ -8,7 +8,7 @@ request together through Gufo's decision API.
 
 This is an independent port. It is not affiliated with decisionmodels or the model makers.
 
-> **Status.** Version 0.1.2 targets Linux x86-64 on gfx1151. Its manifest
+> **Status.** Version 0.1.3 targets Linux x86-64 on gfx1151. Its manifest
 > declares Gufo API 0.3.111 or later. [Quality measurements](docs/QUALITY.md) are from version 0.1.0
 > on Gufo 0.41.0. Use 0.1.0 for that older SDK.
 
@@ -79,7 +79,7 @@ CMake checks that the SDK supplies the targets.
 
 ## Gufo compatibility
 
-Version 0.1.1 was built and tested against Gufo `1669d55c`; 0.1.2 changes only the manifest.
+Version 0.1.1 was built and tested against Gufo `1669d55c`; 0.1.2 and 0.1.3 change only the manifest.
 The manifest declares API `>= 0.3.111`, so later 0.3 Gufo revisions accept it. The extension includes experimental and family
 headers, which Gufo may change; a later release fixes the build if that happens.
 [The include inventory](docs/HEADERS.md) records the original port.
